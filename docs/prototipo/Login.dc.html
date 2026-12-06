@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Dashboard Mayor DEV OPS — login</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#060B1A}
+a{color:#7DD3FC}a:hover{color:#BAE6FD}
+@keyframes lava1{0%{transform:translate(0,0) scale(1)}50%{transform:translate(160px,80px) scale(1.3)}100%{transform:translate(0,0) scale(1)}}
+@keyframes lava2{0%{transform:translate(0,0) scale(1.1)}50%{transform:translate(-180px,-60px) scale(.8)}100%{transform:translate(0,0) scale(1.1)}}
+.b1{animation:lava1 20s ease-in-out infinite}.b2{animation:lava2 24s ease-in-out infinite}
+.fld:focus{outline:2px solid #38BDF8;outline-offset:1px;border-color:#38BDF8}
+.go{transition:transform .2s,box-shadow .2s}.go:hover,.go:focus-visible{transform:translateY(-1px);box-shadow:0 0 0 4px #1D4ED855,0 8px 24px #1D4ED866;outline:none}
+@media (prefers-reduced-motion: reduce){.b1,.b2{animation:none}.go{transition:none}}
+</style>
+</helmet>
+<div style="position:relative;overflow:hidden;min-height:100vh;box-sizing:border-box;padding:48px 20px;background:#060B1A;color:#E6EDF7;font-family:Inter,system-ui,sans-serif;display:flex;align-items:center;justify-content:center">
+<div class="b1" aria-hidden="true" style="position:absolute;left:8%;top:10%;width:480px;height:380px;border-radius:50%;background:#1D4ED8;opacity:.35;filter:blur(110px)"></div>
+<div class="b2" aria-hidden="true" style="position:absolute;right:6%;bottom:6%;width:460px;height:360px;border-radius:50%;background:#0891B2;opacity:.3;filter:blur(110px)"></div>
+<div style="position:relative;width:100%;max-width:420px;box-sizing:border-box;padding:36px 32px;border-radius:20px;background:#0A1430E6;border:1px solid #1E3263;box-shadow:0 30px 80px #0009;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;align-items:center;gap:12px">
+<div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#1D4ED8,#22D3EE);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk';font-weight:700;color:#fff;font-size:18px">M</div>
+<div style="display:flex;flex-direction:column"><span style="font-family:'Space Grotesk';font-weight:600;font-size:17px">Dashboard Mayor DEV OPS</span><span style="font-size:12px;color:#A9B8D6">Acesso restrito à equipe</span></div>
+</div>
+<sc-if value="{{isLogin}}" hint-placeholder-val="{{ true }}">
+<h1 style="margin:0;font-family:'Space Grotesk';font-size:24px;font-weight:600">Entrar</h1>
+<div style="display:flex;flex-direction:column;gap:6px"><label for="em" style="font-size:13px;color:#C7D2E8">E-mail</label><input class="fld" id="em" type="email" autocomplete="username" value="voce@mayordevops.com.br" style="height:44px;padding:0 12px;border-radius:10px;border:1px solid #22345F;background:#071029;color:#E6EDF7;font-size:14px"></div>
+<div style="display:flex;flex-direction:column;gap:6px"><label for="pw" style="font-size:13px;color:#C7D2E8">Senha</label><input class="fld" id="pw" type="password" autocomplete="current-password" value="demodemo" style="height:44px;padding:0 12px;border-radius:10px;border:1px solid #22345F;background:#071029;color:#E6EDF7;font-size:14px"></div>
+<sc-if value="{{showErr}}" hint-placeholder-val="{{ false }}"><div role="alert" style="padding:10px 12px;border-radius:10px;background:#7F1D1D33;border:1px solid #7F1D1D;color:#FECACA;font-size:13px">E-mail ou senha inválidos. Tentativas restantes antes do bloqueio: {{left}}.</div></sc-if>
+<button class="go" onClick="{{next}}" style="height:46px;border-radius:10px;border:1px solid #3B82F6;background:#1D4ED8;color:#fff;font-weight:600;font-size:15px;cursor:pointer">Entrar</button>
+<button onClick="{{fail}}" style="all:unset;cursor:pointer;align-self:center;font-size:12px;color:#93A4C3;text-decoration:underline">Simular senha errada (DEMO)</button>
+<span style="font-size:12px;color:#8193B8;text-align:center">Sem cadastro público: o acesso é só por convite do admin.</span>
+</sc-if>
+<sc-if value="{{isMfa}}" hint-placeholder-val="{{ false }}">
+<h1 style="margin:0;font-family:'Space Grotesk';font-size:24px;font-weight:600">Verificação em duas etapas</h1>
+<p style="margin:0;color:#A9B8D6;font-size:14px;line-height:1.5">Digite o código de 6 dígitos do seu app autenticador.</p>
+<div style="display:flex;flex-direction:column;gap:6px"><label for="otp" style="font-size:13px;color:#C7D2E8">Código</label><input class="fld" id="otp" inputmode="numeric" autocomplete="one-time-code" value="" placeholder="000000" style="height:52px;padding:0 12px;border-radius:10px;border:1px solid #22345F;background:#071029;color:#E6EDF7;font-size:22px;letter-spacing:.4em;text-align:center"></div>
+<button class="go" onClick="{{reset}}" style="height:46px;border-radius:10px;border:1px solid #3B82F6;background:#1D4ED8;color:#fff;font-weight:600;font-size:15px;cursor:pointer">Confirmar e entrar</button>
+</sc-if>
+<sc-if value="{{isBlocked}}" hint-placeholder-val="{{ false }}">
+<div style="width:48px;height:48px;border-radius:14px;background:#7F1D1D55;display:flex;align-items:center;justify-content:center;color:#FCA5A5"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+<h1 style="margin:0;font-family:'Space Grotesk';font-size:24px;font-weight:600">Acesso bloqueado temporariamente</h1>
+<p style="margin:0;color:#C7D2E8;font-size:14px;line-height:1.6">Foram 6 tentativas sem sucesso. Tente de novo em 30 minutos ou peça ao administrador para liberar o acesso. O administrador já foi avisado.</p>
+<button onClick="{{reset}}" style="height:44px;border-radius:10px;border:1px solid #22345F;background:transparent;color:#BFDBFE;font-size:14px;cursor:pointer">Voltar ao início (DEMO)</button>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { step:'login', fails:0 }; }
+  renderVals() {
+    const s = this.state;
+    return {
+      isLogin: s.step === 'login', isMfa: s.step === 'mfa', isBlocked: s.step === 'blocked',
+      showErr: s.fails > 0, left: String(6 - s.fails),
+      next: () => this.setState({ step:'mfa' }),
+      fail: () => { const f = s.fails + 1; this.setState(f >= 6 ? { step:'blocked', fails:f } : { fails:f }); },
+      reset: () => this.setState({ step:'login', fails:0 })
+    };
+  }
+}
+</script>
+</body>
+</html>
