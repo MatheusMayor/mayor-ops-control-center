@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Dashboard Mayor DEV OPS — painel</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#060B1A}
+a{color:#7DD3FC}a:hover{color:#BAE6FD}
+@keyframes lava1{0%{transform:translate(0,0) scale(1)}50%{transform:translate(120px,40px) scale(1.25)}100%{transform:translate(0,0) scale(1)}}
+@keyframes lava2{0%{transform:translate(0,0) scale(1.1)}50%{transform:translate(-140px,30px) scale(.85)}100%{transform:translate(0,0) scale(1.1)}}
+.blob1{animation:lava1 18s ease-in-out infinite}.blob2{animation:lava2 22s ease-in-out infinite}.blob3{animation:lava1 26s ease-in-out infinite reverse}
+.ic .ico{transition:transform .25s ease,filter .25s ease,color .2s}.ic:hover .ico,.ic:focus-visible .ico{transform:translateY(-2px) scale(1.12);filter:drop-shadow(0 0 6px #38BDF8);color:#7DD3FC}
+.ic:hover .spin,.ic:focus-visible .spin{transform:rotate(180deg)}
+.nav:hover{background:#13234A}.nav:focus-visible,.row:focus-visible,.btn:focus-visible{outline:2px solid #38BDF8;outline-offset:2px}
+.kpi{transition:transform .2s,border-color .2s}.kpi:hover{transform:translateY(-3px);border-color:#2B4C8C}
+.row:hover{background:#0F1C3D}
+@media (prefers-reduced-motion: reduce){.blob1,.blob2,.blob3{animation:none}.ic .ico,.kpi{transition:none}}
+</style>
+</helmet>
+<div style="min-height:100vh;box-sizing:border-box;background:#060B1A;color:#E6EDF7;font-family:Inter,system-ui,sans-serif;font-size:14px;display:flex;flex-wrap:wrap">
+<aside style="flex:1 1 220px;max-width:260px;box-sizing:border-box;padding:24px 16px;background:#08112A;border-right:1px solid #16264D;display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;align-items:center;gap:10px;padding:0 8px 20px">
+<div style="width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#1D4ED8,#22D3EE);display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk';font-weight:700;color:#fff">M</div>
+<div style="display:flex;flex-direction:column"><span style="font-family:'Space Grotesk';font-weight:600;font-size:15px">Dashboard Mayor</span><span style="font-size:12px;color:#93A4C3">DEV OPS</span></div>
+</div>
+<button class="nav ic" onClick="{{goDash}}" style="{{navDash}}"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Dashboard</button>
+<button class="nav ic" onClick="{{goPages}}" style="{{navPages}}"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>Páginas e links</button>
+<button class="nav ic" onClick="{{goInc}}" style="{{navInc}}"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>Incidentes</button>
+<div style="display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:#6B7FA6;font-size:14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/></svg>Solicitações<span style="margin-left:auto;white-space:nowrap;font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid #2A3B66;color:#93A4C3">Em breve</span></div>
+<button class="nav ic" onClick="{{goSec}}" style="{{navSec}}"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Segurança<span style="margin-left:auto;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:#7F1D1D;color:#FECACA">3</span></button>
+<div style="margin-top:auto;padding:12px;border-radius:12px;border:1px dashed #4C3D8F;color:#C4B5FD;font-size:12px;line-height:1.5">PROTÓTIPO · todos os dados desta tela são <b>DEMO</b>, não vêm de verificações reais.</div>
+</aside>
+<main style="flex:999 1 560px;min-width:0;box-sizing:border-box;display:flex;flex-direction:column">
+<header style="position:relative;overflow:hidden;padding:28px 32px;border-bottom:1px solid #16264D">
+<div class="blob1" aria-hidden="true" style="position:absolute;left:-60px;top:-80px;width:340px;height:240px;border-radius:50%;background:#1D4ED8;opacity:.45;filter:blur(70px)"></div>
+<div class="blob2" aria-hidden="true" style="position:absolute;left:45%;top:-100px;width:300px;height:260px;border-radius:50%;background:#0891B2;opacity:.35;filter:blur(80px)"></div>
+<div class="blob3" aria-hidden="true" style="position:absolute;right:-40px;top:-60px;width:260px;height:220px;border-radius:50%;background:#4338CA;opacity:.4;filter:blur(70px)"></div>
+<div style="position:relative;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
+<div style="display:flex;flex-direction:column;gap:4px">
+<h1 style="margin:0;font-family:'Space Grotesk';font-size:28px;font-weight:600;letter-spacing:-.01em">{{title}}</h1>
+<span style="color:#A9B8D6;font-size:13px">Atualizado às 12:41 · próxima verificação em 3 min · <span style="color:#C4B5FD">dados DEMO</span></span>
+</div>
+<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+<span style="font-size:12px;padding:6px 10px;border-radius:999px;background:#0B1630;border:1px solid #22345F;color:#A9B8D6">Staging</span>
+<button class="ic btn" aria-label="Alertas de segurança: 3 novos" onClick="{{goSec}}" style="position:relative;width:40px;height:40px;border-radius:10px;border:1px solid #22345F;background:#0B1630;color:#E6EDF7;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><span style="position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;border-radius:9px;background:#DC2626;color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center">3</span></button>
+<button class="ic btn" style="height:40px;padding:0 14px;border-radius:10px;border:1px solid #2563EB;background:#1D4ED8;color:#fff;font-weight:500;cursor:pointer;display:flex;gap:8px;align-items:center"><svg class="ico spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>Verificar agora</button>
+<div style="width:36px;height:36px;border-radius:50%;background:#1E3A8A;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px" aria-label="Usuário admin">MM</div>
+</div>
+</div>
+</header>
+<div style="padding:28px 32px;display:flex;flex-direction:column;gap:24px">
+<sc-if value="{{isDash}}" hint-placeholder-val="{{ true }}">
+<section aria-label="Indicadores" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px">
+<sc-for list="{{kpis}}" as="k" hint-placeholder-count="6">
+<div class="kpi" style="position:relative;overflow:hidden;padding:18px;border-radius:14px;background:linear-gradient(160deg,#0E1B3D,#0A1430);border:1px solid #1B2D57;display:flex;flex-direction:column;gap:8px">
+<span style="font-size:12px;color:#A9B8D6">{{k.label}}</span>
+<span style="font-family:'Space Grotesk';font-size:30px;font-weight:600;color:{{k.color}}">{{k.value}}</span>
+<span style="font-size:12px;color:#8193B8">{{k.hint}}</span>
+</div>
+</sc-for>
+</section>
+<div style="display:flex;flex-wrap:wrap;gap:20px">
+<section style="flex:2 1 520px;min-width:0;padding:20px;border-radius:14px;background:#0A1430;border:1px solid #1B2D57;display:flex;flex-direction:column;gap:14px">
+<h2 style="margin:0;font-family:'Space Grotesk';font-size:17px;font-weight:600">Atenção agora</h2>
+<sc-for list="{{attention}}" as="p" hint-placeholder-count="3">
+<button class="row" onClick="{{p.open}}" style="all:unset;cursor:pointer;display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px;border-radius:10px;border:1px solid #16264D">
+<div style="flex:1 1 200px;display:flex;flex-direction:column;gap:2px"><span style="font-weight:600">{{p.name}}</span><span style="font-family:'JetBrains Mono';font-size:12px;color:#93A4C3">{{p.url}}</span></div>
+<span style="{{p.httpStyle}}">{{p.http}}</span><span style="{{p.crmStyle}}">{{p.crm}}</span>
+</button>
+</sc-for>
+</section>
+<section style="flex:1 1 300px;min-width:0;padding:20px;border-radius:14px;background:#0A1430;border:1px solid #1B2D57;display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-family:'Space Grotesk';font-size:17px;font-weight:600">Últimos incidentes</h2>
+<sc-for list="{{incidentsShort}}" as="i" hint-placeholder-count="4">
+<div style="display:flex;gap:10px;align-items:flex-start"><span style="margin-top:5px;width:8px;height:8px;border-radius:50%;flex:none;background:{{i.dot}}"></span><div style="display:flex;flex-direction:column;gap:2px"><span>{{i.title}}</span><span style="font-size:12px;color:#8193B8">{{i.when}}</span></div></div>
+</sc-for>
+</section>
+</div>
+<section style="padding:20px;border-radius:14px;background:#0A1430;border:1px solid #1B2D57;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><h2 style="margin:0;font-family:'Space Grotesk';font-size:17px;font-weight:600">Disponibilidade nas últimas 24 h</h2><span style="font-size:12px;color:#8193B8">cada bloco = 1 hora · verde no ar · âmbar lento · vermelho fora</span></div>
+<sc-for list="{{pages}}" as="p" hint-placeholder-count="6">
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span style="flex:0 0 220px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{p.name}}</span><div style="flex:1 1 300px;display:flex;gap:3px"><sc-for list="{{p.strip}}" as="b" hint-placeholder-count="24"><span style="flex:1;height:18px;border-radius:3px;background:{{b}}"></span></sc-for></div><span style="flex:0 0 56px;text-align:right;font-family:'JetBrains Mono';font-size:12px;color:#A9B8D6">{{p.uptime}}</span></div>
+</sc-for>
+</section>
+</sc-if>
+<sc-if value="{{isPages}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{filters}}" as="f" hint-placeholder-count="5"><button class="btn" onClick="{{f.pick}}" style="{{f.style}}">{{f.label}}</button></sc-for></div>
+<div style="overflow-x:auto;border-radius:14px;border:1px solid #1B2D57;background:#0A1430">
+<table style="width:100%;min-width:980px;border-collapse:collapse;font-size:13px">
+<thead><tr style="text-align:left;color:#A9B8D6;font-size:12px"><th style="padding:12px 16px;font-weight:500">Página</th><th style="padding:12px;font-weight:500">Cliente</th><th style="padding:12px;font-weight:500">HTTP</th><th style="padding:12px;font-weight:500">Disponibilidade</th><th style="padding:12px;font-weight:500">Latência</th><th style="padding:12px;font-weight:500">Última verificação</th><th style="padding:12px;font-weight:500">Integração CRM</th><th style="padding:12px;font-weight:500">Último envio confirmado</th><th style="padding:12px;font-weight:500">Erros 24 h</th></tr></thead>
+<tbody>
+<sc-for list="{{pagesFiltered}}" as="p" hint-placeholder-count="8">
+<tr class="row" style="border-top:1px solid #16264D;cursor:pointer" onClick="{{p.open}}">
+<td style="padding:12px 16px"><div style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:600">{{p.name}} <span style="font-size:10px;padding:1px 6px;border-radius:999px;border:1px solid #6D5BD0;color:#C4B5FD">DEMO</span></span><span style="font-family:'JetBrains Mono';font-size:12px;color:#93A4C3">{{p.url}}</span></div></td>
+<td style="padding:12px;color:#C7D2E8">{{p.client}}</td>
+<td style="padding:12px;font-family:'JetBrains Mono'">{{p.code}}</td>
+<td style="padding:12px"><span style="{{p.httpStyle}}">{{p.http}}</span></td>
+<td style="padding:12px;font-family:'JetBrains Mono'">{{p.latency}}</td>
+<td style="padding:12px;color:#C7D2E8">{{p.checked}}</td>
+<td style="padding:12px"><span style="{{p.crmStyle}}">{{p.crm}}</span></td>
+<td style="padding:12px;color:#C7D2E8">{{p.lastLead}}</td>
+<td style="padding:12px;font-family:'JetBrains Mono'">{{p.errors}}</td>
+</tr>
+</sc-for>
+</tbody></table></div>
+</sc-if>
+<sc-if value="{{isDetail}}" hint-placeholder-val="{{ false }}">
+<button class="btn ic" onClick="{{goPages}}" style="all:unset;align-self:flex-start;cursor:pointer;color:#7DD3FC;display:flex;gap:6px;align-items:center"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Voltar para Páginas e links</button>
+<div style="display:flex;flex-direction:column;gap:4px"><h2 style="margin:0;font-family:'Space Grotesk';font-size:22px;font-weight:600">{{sel.name}}</h2><span style="font-family:'JetBrains Mono';font-size:13px;color:#93A4C3">{{sel.url}} · {{sel.client}}</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:20px">
+<section style="flex:1 1 360px;padding:20px;border-radius:14px;background:#0A1430;border:1px solid #1B2D57;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0;font-size:15px;font-weight:600">Disponibilidade da página</h3><span style="{{sel.httpStyle}}">{{sel.http}}</span></div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px"><div><div style="font-size:12px;color:#A9B8D6">HTTP</div><div style="font-family:'JetBrains Mono';font-size:18px">{{sel.code}}</div></div><div><div style="font-size:12px;color:#A9B8D6">Latência</div><div style="font-family:'JetBrains Mono';font-size:18px">{{sel.latency}}</div></div><div><div style="font-size:12px;color:#A9B8D6">24 h</div><div style="font-family:'JetBrains Mono';font-size:18px">{{sel.uptime}}</div></div></div>
+<div style="display:flex;gap:3px"><sc-for list="{{sel.strip}}" as="b" hint-placeholder-count="24"><span style="flex:1;height:22px;border-radius:3px;background:{{b}}"></span></sc-for></div>
+<span style="font-size:12px;color:#8193B8">Última verificação: {{sel.checked}}</span>
+</section>
+<section style="flex:1 1 360px;padding:20px;border-radius:14px;background:#0A1430;border:1px solid #1B2D57;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0;font-size:15px;font-weight:600">Integração com o Clint</h3><span style="{{sel.crmStyle}}">{{sel.crm}}</span></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px"><div><div style="font-size:12px;color:#A9B8D6">Último envio confirmado</div><div style="font-size:16px">{{sel.lastLead}}</div></div><div><div style="font-size:12px;color:#A9B8D6">Envios confirmados 7 dias</div><div style="font-family:'JetBrains Mono';font-size:18px">{{sel.leads7}}</div></div></div>
+<div style="display:flex;align-items:flex-end;gap:8px;height:70px"><sc-for list="{{sel.bars}}" as="b" hint-placeholder-count="7"><div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><span style="width:100%;border-radius:4px 4px 0 0;background:#0EA5E9;height:{{b.h}}"></span><span style="font-size:11px;color:#8193B8">{{b.d}}</span></div></sc-for></div>
+<span style="font-size:12px;color:#8193B8">Fonte: conciliação de negócios na origem do Clint · só leitura</span>
+</section>
+</div>
+</sc-if>
+<sc-if value="{{isInc}}" hint-placeholder-val="{{ false }}">
+<div style="border-radius:14px;border:1px solid #1B2D57;background:#0A1430;overflow-x:auto">
+<sc-for list="{{incidents}}" as="i" hint-placeholder-count="6">
+<div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:14px 18px;border-top:1px solid #16264D"><span style="width:10px;height:10px;border-radius:50%;background:{{i.dot}}"></span><div style="flex:1 1 260px;display:flex;flex-direction:column;gap:2px"><span style="font-weight:600">{{i.title}}</span><span style="font-size:12px;color:#8193B8">{{i.kind}} · aberto {{i.when}}</span></div><span style="font-size:12px;color:#C7D2E8">Duração {{i.dur}}</span><span style="{{i.stateStyle}}">{{i.state}}</span></div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{isSec}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-wrap:wrap;gap:20px">
+<section style="flex:2 1 480px;padding:20px;border-radius:14px;background:#0A1430;border:1px solid #1B2D57;display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-family:'Space Grotesk';font-size:17px;font-weight:600">Alertas de login</h2>
+<sc-for list="{{alerts}}" as="a" hint-placeholder-count="3">
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px;border-radius:10px;border:1px solid {{a.border}}"><span style="{{a.tagStyle}}">{{a.tag}}</span><div style="flex:1 1 240px;display:flex;flex-direction:column;gap:2px"><span>{{a.text}}</span><span style="font-family:'JetBrains Mono';font-size:12px;color:#93A4C3">{{a.meta}}</span></div></div>
+</sc-for>
+</section>
+<section style="flex:1 1 300px;padding:20px;border-radius:14px;background:#0A1430;border:1px solid #1B2D57;display:flex;flex-direction:column;gap:12px">
+<h2 style="margin:0;font-family:'Space Grotesk';font-size:17px;font-weight:600">Bloqueios ativos</h2>
+<div style="display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:10px;border:1px solid #7F1D1D"><span style="font-weight:600">Conta ad***@exemplo.com</span><span style="font-size:12px;color:#FCA5A5">6 tentativas · libera às 12:58</span><button class="btn" style="margin-top:6px;align-self:flex-start;height:36px;padding:0 12px;border-radius:8px;border:1px solid #2563EB;background:transparent;color:#BFDBFE;cursor:pointer">Desbloquear agora</button></div>
+<div style="display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:10px;border:1px solid #7F1D1D"><span style="font-weight:600">IP 203.0.113.24</span><span style="font-size:12px;color:#FCA5A5">6 falhas em 3 contas · libera às 13:05</span><button class="btn" style="margin-top:6px;align-self:flex-start;height:36px;padding:0 12px;border-radius:8px;border:1px solid #2563EB;background:transparent;color:#BFDBFE;cursor:pointer">Desbloquear agora</button></div>
+</section>
+</div>
+</sc-if>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { screen: 'dash', sel: 'p1', filter: 'todas' }; }
+  renderVals() {
+    const C = { ONLINE:'#34D399', DEGRADADO:'#FBBF24', OFFLINE:'#F87171', AGUARDANDO:'#60A5FA', ATIVA:'#34D399', FALHA:'#F87171', NAOCONF:'#94A3B8', SEMENVIO:'#FBBF24', RESOLVIDO:'#34D399', ANALISE:'#FBBF24', ABERTO:'#F87171' };
+    const label = { ONLINE:'● ONLINE', DEGRADADO:'▲ DEGRADADO', OFFLINE:'✕ OFFLINE', AGUARDANDO:'◌ AGUARDANDO VERIFICAÇÃO', ATIVA:'● INTEGRAÇÃO ATIVA', FALHA:'✕ INTEGRAÇÃO COM FALHA', NAOCONF:'– NÃO CONFIGURADO', SEMENVIO:'▲ SEM ENVIOS NO PERÍODO' };
+    const badge = (k) => 'display:inline-flex;white-space:nowrap;font-size:11px;font-weight:600;letter-spacing:.02em;padding:4px 9px;border-radius:999px;color:' + C[k] + ';background:' + C[k] + '1F;border:1px solid ' + C[k] + '59';
+    const G='#10B981', A='#F59E0B', R='#EF4444', N='#22345F';
+    const strip = (bad, slow) => Array.from({length:24}, (_, i) => bad.indexOf(i) > -1 ? R : slow.indexOf(i) > -1 ? A : G);
+    const raw = [
+      { id:'p1', name:'Landing Cliente DEMO A', url:'https://demo-a.example.com', client:'Cliente DEMO A', http:'ONLINE', code:'200', latency:'412 ms', checked:'há 2 min', crm:'ATIVA', lastLead:'hoje, 11:58', errors:'0', uptime:'100%', strip: strip([], []), leads7: 23 },
+      { id:'p2', name:'Promo Cliente DEMO B', url:'https://demo-b.example.com/promo', client:'Cliente DEMO B', http:'OFFLINE', code:'503', latency:'—', checked:'há 1 min', crm:'FALHA', lastLead:'ontem, 18:20', errors:'14', uptime:'87,5%', strip: strip([20,21,22,23], []), leads7: 9 },
+      { id:'p3', name:'Orçamento Cliente DEMO C', url:'https://demo-c.example.com', client:'Cliente DEMO C', http:'DEGRADADO', code:'200', latency:'4,1 s', checked:'há 2 min', crm:'ATIVA', lastLead:'hoje, 10:12', errors:'3', uptime:'100%', strip: strip([], [9,10,22,23]), leads7: 31 },
+      { id:'p4', name:'Captação Cliente DEMO D', url:'https://demo-d.example.com/lp', client:'Cliente DEMO D', http:'ONLINE', code:'200', latency:'380 ms', checked:'há 3 min', crm:'SEMENVIO', lastLead:'há 2 dias', errors:'0', uptime:'100%', strip: strip([], []), leads7: 1 },
+      { id:'p5', name:'Institucional Cliente DEMO A', url:'https://www.demo-a.example.com', client:'Cliente DEMO A', http:'ONLINE', code:'200', latency:'290 ms', checked:'há 2 min', crm:'NAOCONF', lastLead:'—', errors:'0', uptime:'99,9%', strip: strip([], [3]), leads7: 0 },
+      { id:'p6', name:'Agendamento Cliente DEMO E', url:'https://agenda.demo-e.example.com', client:'Cliente DEMO E', http:'ONLINE', code:'200', latency:'520 ms', checked:'há 1 min', crm:'ATIVA', lastLead:'hoje, 12:30', errors:'0', uptime:'100%', strip: strip([], []), leads7: 47 },
+      { id:'p7', name:'Nova página Cliente DEMO F', url:'https://demo-f.example.com', client:'Cliente DEMO F', http:'AGUARDANDO', code:'—', latency:'—', checked:'nunca', crm:'AGUARDANDO', lastLead:'—', errors:'0', uptime:'—', strip: Array.from({length:24}, () => N), leads7: 0 }
+    ];
+    const open = (id) => () => this.setState({ screen:'detail', sel:id });
+    const days = ['qua','qui','sex','sáb','dom','seg','ter'];
+    const pages = raw.map((p) => Object.assign({}, p, { http: label[p.http], crm: label[p.crm], httpStyle: badge(p.http), crmStyle: badge(p.crm), open: open(p.id), key: p.http, ckey: p.crm,
+      bars: days.map((d, i) => ({ d, h: Math.max(4, Math.round(((p.leads7 * (i * 37 % 11 + 3)) % 60) + (p.leads7 ? 6 : 0))) + 'px' })) }));
+    const count = (f) => pages.filter(f).length;
+    const kpis = [
+      { label:'Páginas cadastradas', value: String(pages.length), hint:'7 páginas DEMO', color:'#E6EDF7' },
+      { label:'Online', value: String(count(p => p.key === 'ONLINE' || p.key === 'DEGRADADO')), hint:'1 lenta (degradado)', color:C.ONLINE },
+      { label:'Offline', value: String(count(p => p.key === 'OFFLINE')), hint:'incidente aberto há 3 h 12 min', color:C.OFFLINE },
+      { label:'Integrações ativas', value: String(count(p => p.ckey === 'ATIVA')), hint:'1 sem envios no período', color:C.ATIVA },
+      { label:'Integrações com falha', value: String(count(p => p.ckey === 'FALHA')), hint:'API do Clint: origem sem resposta', color:C.FALHA },
+      { label:'Envios confirmados 24 h', value: '38', hint:'negócios criados no Clint', color:'#7DD3FC' }
+    ];
+    const order = { OFFLINE:0, FALHA:1, DEGRADADO:2, SEMENVIO:3 };
+    const attention = pages.filter(p => order[p.key] !== undefined || order[p.ckey] !== undefined);
+    const incidents = [
+      { title:'Promo Cliente DEMO B fora do ar (HTTP 503)', kind:'Disponibilidade', when:'hoje 09:29', dur:'3 h 12 min', state:'ABERTO', dot:C.OFFLINE },
+      { title:'Promo Cliente DEMO B: falha na integração com o Clint', kind:'Integração CRM', when:'hoje 09:45', dur:'2 h 56 min', state:'EM ANÁLISE', dot:C.FALHA },
+      { title:'Orçamento Cliente DEMO C lento (4,1 s)', kind:'Disponibilidade', when:'hoje 10:05', dur:'40 min', state:'RESOLVIDO', dot:C.DEGRADADO },
+      { title:'Institucional Cliente DEMO A fora do ar', kind:'Disponibilidade', when:'ontem 03:10', dur:'6 min', state:'RESOLVIDO', dot:C.OFFLINE }
+    ].map(i => Object.assign(i, { stateStyle: badge(i.state === 'ABERTO' ? 'ABERTO' : i.state === 'RESOLVIDO' ? 'RESOLVIDO' : 'ANALISE') }));
+    const tag = (t, k) => ({ tag: t, tagStyle: badge(k), border: k === 'ABERTO' ? '#7F1D1D' : '#5B4613' });
+    const alerts = [
+      Object.assign(tag('BLOQUEIO', 'ABERTO'), { text:'Conta bloqueada após 6 tentativas', meta:'ad***@exemplo.com · IP 198.51.100.7 · 12:28' }),
+      Object.assign(tag('BLOQUEIO', 'ABERTO'), { text:'IP bloqueado: 6 falhas em 3 contas diferentes', meta:'IP 203.0.113.24 · 12:35' }),
+      Object.assign(tag('3 FALHAS', 'ANALISE'), { text:'3 senhas erradas seguidas', meta:'op***@exemplo.com · IP 192.0.2.50 · 11:02' })
+    ];
+    const s = this.state.screen;
+    const nav = (on) => 'all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;font-size:14px;' + (on ? 'background:#12285A;color:#fff;box-shadow:inset 0 0 0 1px #2B4C8C' : 'color:#C7D2E8');
+    const fdefs = [['todas','Todas'],['problema','Com problema'],['online','Online'],['crm','Integração ativa'],['naoconf','Não configurado']];
+    const fmatch = { todas: () => true, problema: p => attention.indexOf(p) > -1, online: p => p.key === 'ONLINE', crm: p => p.ckey === 'ATIVA', naoconf: p => p.ckey === 'NAOCONF' };
+    const filters = fdefs.map(([k, l]) => ({ label: l, pick: () => this.setState({ filter: k }), style: 'height:36px;padding:0 14px;border-radius:999px;cursor:pointer;font-size:13px;' + (this.state.filter === k ? 'background:#1D4ED8;color:#fff;border:1px solid #3B82F6' : 'background:#0A1430;color:#C7D2E8;border:1px solid #22345F') }));
+    const titles = { dash:'Monitoramento', pages:'Páginas e links', detail:'Detalhe da página', inc:'Incidentes', sec:'Segurança' };
+    return {
+      title: titles[s], isDash: s === 'dash', isPages: s === 'pages', isDetail: s === 'detail', isInc: s === 'inc', isSec: s === 'sec',
+      goDash: () => this.setState({ screen:'dash' }), goPages: () => this.setState({ screen:'pages' }), goInc: () => this.setState({ screen:'inc' }), goSec: () => this.setState({ screen:'sec' }),
+      navDash: nav(s === 'dash'), navPages: nav(s === 'pages' || s === 'detail'), navInc: nav(s === 'inc'), navSec: nav(s === 'sec'),
+      kpis, attention, pages, pagesFiltered: pages.filter(fmatch[this.state.filter]), filters, incidents, incidentsShort: incidents.slice(0, 4), alerts,
+      sel: pages.find(p => p.id === this.state.sel) || pages[0]
+    };
+  }
+}
+</script>
+</body>
+</html>
