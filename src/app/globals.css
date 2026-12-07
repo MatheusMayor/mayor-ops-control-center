@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+/* Tokens do Dashboard Mayor DEV OPS (docs/design.md) */
+@theme inline {
+  --color-bg: #060b1a;
+  --color-surface-1: #0a1430;
+  --color-surface-2: #0e1b3d;
+  --color-sidebar: #08112a;
+  --color-line: #1b2d57;
+  --color-line-soft: #16264d;
+  --color-ink: #e6edf7;
+  --color-ink-muted: #a9b8d6;
+  --color-ink-subtle: #93a4c3;
+  --color-accent: #1d4ed8;
+  --color-accent-2: #22d3ee;
+  --color-focus: #38bdf8;
+  --color-ok: #34d399;
+  --color-warn: #fbbf24;
+  --color-danger: #f87171;
+  --color-info: #60a5fa;
+  --color-neutral: #94a3b8;
+  --color-demo: #c4b5fd;
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-space-grotesk);
+  --font-mono: var(--font-jetbrains-mono);
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Efeito de lava: só em cabeçalho e login (RNF09: para com prefers-reduced-motion). */
+@keyframes lava-a { 0%,100% { transform: translate(0,0) scale(1) } 50% { transform: translate(120px,40px) scale(1.25) } }
+@keyframes lava-b { 0%,100% { transform: translate(0,0) scale(1.1) } 50% { transform: translate(-140px,30px) scale(.85) } }
+.lava-a { animation: lava-a 18s ease-in-out infinite; }
+.lava-b { animation: lava-b 22s ease-in-out infinite; }
+.lava-c { animation: lava-a 26s ease-in-out infinite reverse; }
+
+/* Ícones interativos: hover e foco de teclado com o mesmo efeito. */
+.icon-hover .icon { transition: transform .25s ease, filter .25s ease, color .2s; }
+.icon-hover:hover .icon, .icon-hover:focus-visible .icon {
+  transform: translateY(-2px) scale(1.12);
+  filter: drop-shadow(0 0 6px var(--color-focus));
+  color: #7dd3fc;
+}
+.icon-hover:hover .icon-spin, .icon-hover:focus-visible .icon-spin { transform: rotate(180deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .lava-a, .lava-b, .lava-c { animation: none; }
+  .icon-hover .icon { transition: none; }
+}
