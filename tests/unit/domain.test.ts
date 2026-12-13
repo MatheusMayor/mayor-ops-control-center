@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { computeKpis, type PageSummary } from "@/domain/kpis";
+import { computeKpis, simpleIssues, type PageSummary } from "@/domain/kpis";
 import { CRM_META, HTTP_META, severity } from "@/domain/status";
 
 const page = (over: Partial<PageSummary>): PageSummary => ({
@@ -28,6 +28,7 @@ describe("computeKpis", () => {
       offline: 1,
       crmActive: 1,
       crmFailing: 1,
+      crmStalled: 1,
       demoExcluded: 1,
     });
   });
@@ -58,5 +59,31 @@ describe("status", () => {
     expect(severity("DEGRADADO", "ATIVA")).toBe(2);
     expect(severity("ONLINE", "SEM_ENVIOS")).toBe(3);
     expect(severity("ONLINE", "ATIVA")).toBeNull();
+  });
+});
+
+describe("simpleIssues (visão de visitantes)", () => {
+  const p = (name: string, over: Partial<PageSummary>) => ({ id: name, name, ...page(over) });
+  const pages = [
+    p("Bem", {}),
+    p("Lenta", { http_status: "DEGRADADO" }),
+    p("Sem envio", { crm_status: "SEM_ENVIOS" }),
+    p("Caiu", { http_status: "OFFLINE", crm_status: "FALHA" }),
+    p("Erro CRM", { crm_status: "FALHA" }),
+    p("Demo caiu", { http_status: "OFFLINE", is_demo: true }),
+    p("Inativa", { http_status: "OFFLINE", active: false }),
+  ];
+
+  it("lista só o que tem problema, do mais grave ao menos grave, em linguagem simples", () => {
+    expect(simpleIssues(pages).map((x) => [x.page.name, x.issue])).toEqual([
+      ["Caiu", "Fora do ar"],
+      ["Erro CRM", "Automação com erro"],
+      ["Lenta", "Site lento"],
+      ["Sem envio", "Automação sem envios"],
+    ]);
+  });
+
+  it("DEMO só entra quando pedido", () => {
+    expect(simpleIssues(pages, true).map((x) => x.page.name)).toContain("Demo caiu");
   });
 });

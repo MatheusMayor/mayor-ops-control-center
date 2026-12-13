@@ -5,16 +5,40 @@ import { PageHeader } from "@/components/features/page-header";
 import { CrmBadge, DemoBadge, HttpBadge } from "@/components/features/status-badge";
 import { UptimeStrip } from "@/components/features/uptime-strip";
 import { Card, CardTitle } from "@/components/ui/card";
-import { computeKpis } from "@/domain/kpis";
+import { LayoutGrid, Rows3 } from "lucide-react";
+import { SimpleDashboard } from "@/components/features/simple-dashboard";
+import { computeKpis, simpleIssues } from "@/domain/kpis";
 import { severity } from "@/domain/status";
 import { formatDuration, formatRelative } from "@/lib/format";
+import { requireUser } from "@/server/identity/session";
 import { availabilityStrip, confirmedSubmissions24h, listIncidents, listPages } from "@/server/monitoring/queries";
 
 export const metadata: Metadata = { title: "Monitoramento" };
 
 export default async function DashboardPage({ searchParams }: PageProps<"/dashboard">) {
-  const { demo, erro } = await searchParams;
+  const { demo, erro, visao } = await searchParams;
   const includeDemo = demo === "1";
+  const user = await requireUser();
+  // Papel leitura (visitantes) vê sempre a visão simples; admin e operador podem alternar.
+  const simple = user.role === "leitura" || visao === "simples";
+
+  if (simple) {
+    const pages = await listPages();
+    const kpis = computeKpis(pages, includeDemo);
+    const issues = simpleIssues(pages, includeDemo).map(({ page, issue }) => ({ id: page.id, name: page.name, issue }));
+    const lastCheck = pages.map((p) => p.last_checked_at).filter(Boolean).sort().at(-1) ?? null;
+    return (
+      <>
+        <PageHeader
+          title="Visão geral"
+          subtitle={<>Atualizado {formatRelative(lastCheck)}{includeDemo && <> · <span className="text-demo">incluindo dados DEMO</span></>}</>}
+          actions={user.role !== "leitura" && <ViewToggle simple />}
+        />
+        <SimpleDashboard kpis={kpis} issues={issues} linkPages />
+      </>
+    );
+  }
+
   const [pages, incidents, submissions] = await Promise.all([
     listPages(),
     listIncidents({ limit: 5 }),
@@ -39,6 +63,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
             {includeDemo ? <> · <span className="text-demo">incluindo dados DEMO</span> · <Link href="/dashboard">ver só dados reais</Link></> : kpis.demoExcluded > 0 && <> · {kpis.demoExcluded} página(s) DEMO fora dos números · <Link href="/dashboard?demo=1" className="text-sky-300 underline">mostrar DEMO</Link></>}
           </>
         }
+        actions={<ViewToggle simple={false} />}
       />
       <div className="flex flex-col gap-6 px-8 py-7">
         {erro === "sem-permissao" && <p role="alert" className="text-[13px] text-warn">Você não tem permissão para acessar aquela área.</p>}
@@ -101,5 +126,18 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
         </Card>
       </div>
     </>
+  );
+}
+
+function ViewToggle({ simple }: { simple: boolean }) {
+  const Icon = simple ? LayoutGrid : Rows3;
+  return (
+    <Link
+      href={simple ? "/dashboard" : "/dashboard?visao=simples"}
+      className="icon-hover inline-flex items-center gap-2 rounded-[10px] border border-line bg-surface-1/80 px-3.5 py-2 text-[13px] text-ink-muted hover:border-[#2b4c8c] hover:text-ink"
+    >
+      <Icon aria-hidden="true" className="icon size-4" />
+      {simple ? "Visão completa" : "Visão simples"}
+    </Link>
   );
 }

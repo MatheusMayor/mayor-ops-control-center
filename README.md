@@ -87,9 +87,9 @@ A CI (`.github/workflows/ci.yml`) roda lint, typecheck, testes, build e `npm aud
 
 | Papel | Pode |
 |---|---|
-| `admin` | tudo, incluindo usuários, cadastro e tela de Segurança |
+| `admin` | tudo, incluindo usuários, cadastro e tela de Segurança; alterna entre visão completa e simples |
 | `operador` | ver tudo e reconhecer incidentes |
-| `leitura` | só ver |
+| `leitura` | só ver; o dashboard abre na visão simples (4 números + lista do que precisa de atenção) |
 
 Toda leitura e escrita passa pelo RLS, que também exige sessão com MFA (AAL2).
 
